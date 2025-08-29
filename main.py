@@ -32,12 +32,41 @@ def display_contacts(json):
         print("No contacts recorded yet.")
 
 
-def edit_existing_contact(contact):
-    pass
+def edit_existing_contact(contacts):
+    filtered_search, index_list = search_contact(contacts)
+
+    if len(filtered_search) > 1:
+        print("\nMultiple search results found!")
+        specify_contact = input("Which contact to edit? >> ")
+        for i in filtered_search:
+            print(f"Name: {i['Name']}\nEmail: {i['Email Address']}\nPhone Number: {i['Phone Number']}")
+    
+    print("\nPressing enter with empty input does not change property!")
+    new_name = input("Enter new name >> ")
+    new_number = input("Enter new number >> ")
+    new_email = input("Enter new email address >> ")
+
+    if new_name:
+        contacts[index_list[0]]["Name"] = new_name
+
+    if new_number:
+        contacts[index_list[0]]["Phone Number"] = new_number
+
+    if new_email:
+        contacts[index_list[0]]["Email Address"] = new_email
+
+    else:
+        return
 
 
 def search_contact(contacts):
-    pass
+    contact = input("Enter the name of the contact >> ")
+    filtered_contacts = list(filter(lambda con: con["Name"] == contact, contacts))
+    index_list = []
+    for i in filtered_contacts:
+        index = contacts.index(i)  # get index in contacts, not the filtered one, to configure the contact that's stored in memory
+        index_list.append(index)
+    return filtered_contacts, index_list
 
 
 # load contacts.json into memory once program starts
@@ -78,7 +107,8 @@ while True:
         case 2:
             display_contacts(contact_data)
         case 3:
-            print("Edit contact")
+            edit_existing_contact(contact_data)
+            print("\nEdit contact successfully\n")
         case 4:
             print("Search Contact by name")
         case 5:

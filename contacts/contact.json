@@ -1,6 +1,6 @@
 [
     {
-        "Name": "john doe",
+        "Name": "John Doe",
         "Phone Number": "12345",
         "Email Address": "john@email.com"
     },
@@ -13,5 +13,10 @@
         "Name": "james smith",
         "Phone Number": "01928384",
         "Email Address": "james@email.com"
+    },
+    {
+        "Name": "sam hickleberry jr.",
+        "Phone Number": "6758493021",
+        "Email Address": "berrygood@email.com"
     }
 ]
