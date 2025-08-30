@@ -9,6 +9,7 @@ def modify_contact_json(data, json_path=path):
         json.dump(data, f, indent=4)
 
 
+### make sure phone number is unique for each contact
 def enter_contact_info():
     name = input("Enter contact name >> ")
     phone = input("Enter contact number >> ")
@@ -33,18 +34,26 @@ def display_contacts(json):
 
 
 def edit_existing_contact(contacts):
-    filtered_search, index_list = search_contact(contacts)
+    index_list, filtered_search = search_contact(contacts)
 
+
+    if not index_list or not filtered_search:
+        print("\nNo search found!")
+        return
+
+    ### continue fixing this code block
     if len(filtered_search) > 1:
         print("\nMultiple search results found!")
-        specify_contact = input("Which contact to edit? >> ")
         for i in filtered_search:
-            print(f"Name: {i['Name']}\nEmail: {i['Email Address']}\nPhone Number: {i['Phone Number']}")
-    
+            print(f"\nName: {i['Name']}\nEmail: {i['Email Address']}\nPhone Number: {i['Phone Number']}")
+        specify_contact = input("Enter contact's phone number to specify >> ")
+
     print("\nPressing enter with empty input does not change property!")
     new_name = input("Enter new name >> ")
     new_number = input("Enter new number >> ")
     new_email = input("Enter new email address >> ")
+
+    print("\nEdit contact successfully\n")
 
     if new_name:
         contacts[index_list[0]]["Name"] = new_name
@@ -60,13 +69,20 @@ def edit_existing_contact(contacts):
 
 
 def search_contact(contacts):
-    contact = input("Enter the name of the contact >> ")
-    filtered_contacts = list(filter(lambda con: con["Name"] == contact, contacts))
+    contact = input("Enter the name of phone number of the contact >> ")
     index_list = []
-    for i in filtered_contacts:
-        index = contacts.index(i)  # get index in contacts, not the filtered one, to configure the contact that's stored in memory
-        index_list.append(index)
-    return filtered_contacts, index_list
+    if contact.strip().isdigit():
+        filtered_contacts = list(filter(lambda con: con["Phone Number"] == contact, contacts))
+        for i in filtered_contacts:
+            index = contacts.index(i)
+            index_list.append(index)
+        return index_list, filtered_contacts
+    else:
+        filtered_contacts = list(filter(lambda con: con["Name"] == contact, contacts))
+        for i in filtered_contacts:
+            index = contacts.index(i)  # get index in contacts, not the filtered one, to configure the contact that's stored in memory
+            index_list.append(index)
+        return index_list, filtered_contacts
 
 
 # load contacts.json into memory once program starts
@@ -85,7 +101,7 @@ except FileNotFoundError:
 print("Contact Book Program")
 
 while True:
-    # menu displya
+    # menu display
     print("\n[1]Create New Contact")
     print("[2]View All Contacts")
     print("[3]Edit Contact")
@@ -103,12 +119,13 @@ while True:
         case 1:
             new_contact = enter_contact_info()
             contact_data.append(new_contact)
+            modify_contact_json(contact_data)
             print("\nContact created!\n")
         case 2:
             display_contacts(contact_data)
         case 3:
             edit_existing_contact(contact_data)
-            print("\nEdit contact successfully\n")
+            modify_contact_json(contact_data)
         case 4:
             print("Search Contact by name")
         case 5:

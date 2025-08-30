@@ -1,22 +1,7 @@
 [
     {
-        "Name": "John Doe",
-        "Phone Number": "12345",
+        "Name": "John Smith",
+        "Phone Number": "0987654321",
         "Email Address": "john@email.com"
-    },
-    {
-        "Name": "jane doe",
-        "Phone Number": "67890",
-        "Email Address": "jane@email.com"
-    },
-    {
-        "Name": "james smith",
-        "Phone Number": "01928384",
-        "Email Address": "james@email.com"
-    },
-    {
-        "Name": "sam hickleberry jr.",
-        "Phone Number": "6758493021",
-        "Email Address": "berrygood@email.com"
     }
 ]
